@@ -1,0 +1,383 @@
+/* ===========================================
+   Babcock University Cafeteria Theme
+   Author: Hopekell
+   Based on Bootstrap 5
+   =========================================== */
+
+/* ====== Bootstrap Color Overrides ====== */
+:root {
+  --bs-primary: #003366;
+  --bs-primary-rgb: 0, 51, 102;
+  --bs-secondary: #004c99;
+  --bs-success: #1aa260;
+  --bs-warning: #ffcc00;
+  --bs-danger: #d9534f;
+  --bs-light: #f8f9fa;
+  --bs-dark: #001f3f;
+  --bs-border-radius: 0.5rem;
+}
+
+/* ====== General ====== */
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  line-height: 1.6;
+}
+
+h4, h5, h6 {
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+/* ====== Navbar ====== */
+.navbar {
+  background-color: var(--bs-primary) !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.navbar .btn {
+  border-radius: 50px;
+  font-weight: 500;
+}
+
+/* ====== Buttons ====== */
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #00264d;
+  border-color: #00264d;
+}
+
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+/* ====== Login Page ====== */
+body.login-page {
+  background: linear-gradient(135deg, var(--bs-primary), #004c99);
+  color: #fff;
+}
+
+.login-card {
+  max-width: 400px;
+  background: #fff;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.login-card h4 {
+  color: var(--bs-primary);
+  font-weight: 700;
+}
+
+.login-card .form-label {
+  color: var(--bs-primary);
+  font-weight: 500;
+}
+
+/* ====== Form Controls ====== */
+.form-control {
+  border: 1.5px solid #cbd3da;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.15rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.form-control::placeholder {
+  color: #adb5bd;
+}
+
+/* ====== Custom Checkbox ====== */
+.form-check-input {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid #ccc;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+.form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.form-check-input:checked::after {
+  content: "✓";
+  position: absolute;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+}
+
+.form-check-input:hover {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.15rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.form-check-label {
+  cursor: pointer;
+  color: var(--bs-primary);
+  font-size: 0.9rem;
+  margin-left: 0.4rem;
+  user-select: none;
+}
+
+/* =======================
+   Dashboard Layout
+   ======================= */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: var(--bs-primary);
+  color: #fff;
+  transition: transform 0.35s ease-in-out;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 1040;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.sidebar-header img {
+  width: 120px;
+  height: auto;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar a {
+  color: #fff;
+  display: block;
+  padding: 0.8rem 1.3rem;
+  text-decoration: none;
+  transition: background 0.25s ease;
+  border-radius: 8px;
+  margin: 0.25rem 0.5rem;
+  font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #00264d;
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 1.5rem;
+  transition: margin-left 0.35s ease-in-out;
+}
+
+/* Drawer Behavior for Mobile */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  }
+
+  .content {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: inline-block !important;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    z-index: 1035;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+
+/* Menu Toggle Button */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--bs-primary);
+  font-size: 1.8rem;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Dashboard Cards */
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+.meal-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.meal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.meal-card .card-body h5 {
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.top-bar h4 {
+  color: var(--bs-primary);
+  font-weight: 700;
+}
+
+/* Tables */
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(var(--bs-primary-rgb), 0.08);
+}
+
+/* Badges */
+.badge.bg-warning {
+  color: #000;
+  font-weight: 500;
+}
+
+/* Smooth Transitions */
+.btn, .form-control, .form-check-input {
+  transition: all 0.2s ease-in-out;
+}
+/* ====== Custom Alerts ====== */
+.alert-custom {
+    border: none;
+    border-radius: 12px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideDown 0.4s ease-out;
+}
+
+.alert-success {
+    background-color: var(--bs-primary) !important;
+    color: #fff !important;
+}
+
+.alert-danger {
+    background-color: var(--bs-danger) !important;
+    color: #fff !important;
+}
+
+.alert-icon {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.alert-message {
+    font-size: 0.95rem;
+}
+
+.btn-close-white {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.btn-close-white:hover {
+    opacity: 1;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
