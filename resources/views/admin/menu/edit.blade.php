@@ -2,6 +2,18 @@
 @section('title', 'Edit Menu')
 
 @section('content')
+@php
+  // Use old input first (after validation error), otherwise use saved menu days
+  $selectedDays = old('days_available', $menu->days_available ?? []);
+
+  // Ensure it's an array
+  if (is_string($selectedDays)) {
+      $decoded = json_decode($selectedDays, true);
+      $selectedDays = is_array($decoded) ? $decoded : array_filter(array_map('trim', explode(',', $selectedDays)));
+  }
+  if (!is_array($selectedDays)) $selectedDays = [];
+@endphp
+
 <div class="card">
   <div class="card-header">
     <h3 class="card-title">Edit Menu Item</h3>
@@ -47,6 +59,68 @@
               <img id="image-preview" src="https://placehold.co/200x150" alt="preview" class="img-thumbnail" style="max-width:200px; max-height:150px;">
             @endif
           </div>
+        </div>
+
+        <div class="col-sm-6">
+          <h5 class="mb-3"><b>Days Available</b></h5>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Monday" value="Monday"
+                {{ in_array('Monday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Monday">Monday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Tuesday" value="Tuesday"
+                {{ in_array('Tuesday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Tuesday">Tuesday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Wednesday" value="Wednesday"
+                {{ in_array('Wednesday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Wednesday">Wednesday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Thursday" value="Thursday"
+                {{ in_array('Thursday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Thursday">Thursday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Friday" value="Friday"
+                {{ in_array('Friday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Friday">Friday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Saturday" value="Saturday"
+                {{ in_array('Saturday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Saturday">Saturday</label>
+            </div>
+          </div>
+
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Sunday" value="Sunday"
+                {{ in_array('Sunday', $selectedDays, true) ? 'checked' : '' }}>
+              <label for="Sunday">Sunday</label>
+            </div>
+          </div>
+
+          @error('days_available') <small class="text-danger d-block">{{ $message }}</small> @enderror
         </div>
 
       </div>

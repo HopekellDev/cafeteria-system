@@ -13,5 +13,10 @@ class Menu extends Model
         'name',
         'image',
         'description',
+        'days_available'
+    ];
+
+    protected $casts = [
+        'days_available' => 'array',
     ];
 }

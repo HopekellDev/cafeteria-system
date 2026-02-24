@@ -5,41 +5,89 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\MealTime;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MealTimeController extends Controller
 {
     /**
-     * Display all meal times.
+     * Display a listing of meal times.
      */
     public function index()
     {
-        $mealTimes = MealTime::orderBy('level')->get();
+        $mealTimes = MealTime::query()
+            ->orderByRaw("FIELD(meal_type,'breakfast','lunch','dinner')")
+            ->orderBy('time_range')
+            ->orderBy('id', 'desc')
+            ->get();
+
         return view('admin.mealtime.index', compact('mealTimes'));
     }
 
     /**
-     * Update meal time for a specific level.
+     * Store a newly created meal time.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'meal_type' => ['required', Rule::in(['breakfast', 'lunch', 'dinner'])],
+            'time_range' => ['required', 'string', 'max:255'],
+            'number_of_students' => ['required', 'integer', 'min:0'],
+        ]);
+
+        MealTime::create($validated);
+
+        return back()->with('success', 'Meal time created successfully.');
+    }
+
+    /**
+     * Update the specified meal time.
+     * Route model binding param name matches resource: {manage_meal_time}
      */
     public function update(Request $request, MealTime $manage_meal_time)
     {
         $validated = $request->validate([
-            'breakfast_start' => 'required|date_format:H:i',
-            'breakfast_end'   => 'required|date_format:H:i|after:breakfast_start',
-            'lunch_start'     => 'required|date_format:H:i',
-            'lunch_end'       => 'required|date_format:H:i|after:lunch_start',
-            'dinner_start'    => 'required|date_format:H:i',
-            'dinner_end'      => 'required|date_format:H:i|after:dinner_start',
+            'meal_type' => ['required', Rule::in(['breakfast', 'lunch', 'dinner'])],
+            'time_range' => ['required', 'string', 'max:255'],
+            'number_of_students' => ['required', 'integer', 'min:0'],
         ]);
 
-        // Format the time ranges (e.g. "07:00 AM - 07:20 AM")
-        $data = [
-            'breakfast' => date('g:i A', strtotime($validated['breakfast_start'])) . ' - ' . date('g:i A', strtotime($validated['breakfast_end'])),
-            'lunch'     => date('g:i A', strtotime($validated['lunch_start'])) . ' - ' . date('g:i A', strtotime($validated['lunch_end'])),
-            'dinner'    => date('g:i A', strtotime($validated['dinner_start'])) . ' - ' . date('g:i A', strtotime($validated['dinner_end'])),
-        ];
+        $manage_meal_time->update($validated);
 
-        $manage_meal_time->update($data);
 
         return back()->with('success', 'Meal time updated successfully.');
+    }
+
+    /**
+     * Remove the specified meal time.
+     */
+    public function destroy(MealTime $manage_meal_time)
+    {
+        $manage_meal_time->delete();
+
+        return back()->with('success', 'Meal time deleted successfully.');
+    }
+
+    /**
+     * Not used in this UI (create is on index).
+     */
+    public function create()
+    {
+        return redirect()->route('admin.manage-meal-time.index');
+    }
+
+    /**
+     * Not used in this UI (edit is via modal on index).
+     */
+    public function edit(MealTime $manage_meal_time)
+    {
+        return redirect()->route('admin.manage-meal-time.index');
+    }
+
+    /**
+     * Not used unless you later build a show page.
+     */
+    public function show(MealTime $manage_meal_time)
+    {
+        return redirect()->route('admin.manage-meal-time.index');
     }
 }

@@ -20,7 +20,7 @@
                     <div>
                         <small>Order ID: #{{ $order->reference }}</small><br>
                         <strong>{{ $order->meal_type ?? 'Meal' }}</strong> | 
-                        <i class="bi bi-clock"></i> {{ mealTime(auth()->user()->level, $order->meal_type) }}<br>
+                        <i class="bi bi-clock"></i> {{ $order->meal_time ?? "N/A" }}<br>
                         <strong class="text-primary">{{ $order->menu->name ?? 'Meal' }}</strong><br>
                         <small>Extras: {{ $order->extra_note ?? 'N/A' }}</small><br>
                         <small>

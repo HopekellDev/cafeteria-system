@@ -60,6 +60,7 @@ class MenuController extends Controller
      */
     public function edit(Menu $manage_menu)
     {
+        // return $manage_menu;
         return view('admin.menu.edit', ['menu' => $manage_menu]);
     }
 
@@ -68,11 +69,16 @@ class MenuController extends Controller
      */
     public function update(Request $request, Menu $manage_menu)
     {
+        // return $request;
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'days_available' => 'nullable|array',
+            'days_available.*' => 'in:Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday'
         ]);
+
+        // return $data;
 
         if ($request->hasFile('image')) {
             if ($manage_menu->image && file_exists($manage_menu->image)) deleteFile($manage_menu->image);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\MealTime;
 use App\Models\Menu;
 use App\Models\Order;
 use Illuminate\Http\Request;
@@ -34,35 +35,67 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'meal_type' => 'required|in:Breakfast,Lunch,Dinner',
+            // ✅ your form values are lowercase
+            'meal_type' => 'required|in:breakfast,lunch,dinner',
+
             'meal_menu' => 'required|exists:menus,id',
+
+            // ✅ new field from the pickup time dropdown
+            'meal_time_id' => 'required|exists:meal_times,id',
+
             'extra_note' => 'nullable|string|max:255',
         ]);
 
-        Log::info($request);
-        try {
-            $menu = Menu::findOrFail($request->meal_menu);
+        // Log::info('Order request', $request->all());
 
-            // ✅ Optional: prevent duplicate orders for the same meal type and date
+        try {
+            $tomorrow = now()->addDay()->toDateString();
+
+            $menu = Menu::findOrFail($request->meal_menu);
+            $mealTime = MealTime::findOrFail($request->meal_time_id);
+
+            // ✅ Ensure selected time matches meal type
+            if ($mealTime->meal_type !== $request->meal_type) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Selected pickup time does not match the chosen meal type.',
+                ], 422);
+            }
+
+            // ✅ Prevent duplicate orders for same meal type + date
             $existing = Order::where('user_id', Auth::id())
                 ->where('meal_type', $request->meal_type)
-                ->where('order_date', now()->addDay()->toDateString())
+                ->where('order_date', $tomorrow)
                 ->first();
 
             if ($existing) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You have already placed a ' . strtolower($request->meal_type) . ' order for tomorrow.',
-                ]);
+                ], 409);
             }
 
-            // ✅ Create order
+            // ✅ Capacity check: orders for that meal_time_id tomorrow
+            $booked = Order::where('meal_time_id', $mealTime->id)
+                ->where('order_date', $tomorrow)
+                ->count();
+
+            if ($booked >= (int) $mealTime->number_of_students) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This pickup time is already full. Please select another time.',
+                ], 409);
+            }
+
+            // ✅ Create order (keeps your fields, adds new ones)
             $order = Order::create([
                 'reference'=> time(),
                 'user_id' => Auth::id(),
                 'menu_id' => $menu->id,
+                'meal_time_id' => $mealTime->id,      // NEW
                 'meal_type' => $request->meal_type,
-                'order_date' => now()->addDay()->toDateString(),
+                'order_date' => $tomorrow,
+                'extra_note' => $request->extra_note, // NEW
                 'status' => 'Pending',
             ]);
 
@@ -73,11 +106,18 @@ class OrderController extends Controller
                     'date' => now()->addDay()->format('M d, Y'),
                     'meal_type' => ucfirst($order->meal_type),
                     'menu' => $menu->name,
+                    'pickup_time' => $mealTime->time_range,
                     'status' => $order->status,
                 ],
             ]);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::error('Order store error', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'An error occurred while placing your order. Please try again.',

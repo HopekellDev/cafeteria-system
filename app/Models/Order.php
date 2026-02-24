@@ -13,10 +13,16 @@ class Order extends Model
         'reference',
         'user_id',
         'menu_id',
+
+        // ✅ NEW
+        'meal_time_id',
+        'extra_note',
+
         'meal_type',
         'order_date',
-        'status'
+        'status',
     ];
+
 
     protected $casts = ['order_date'=>'date'];
 
@@ -31,4 +37,5 @@ class Order extends Model
     {
         return $this->belongsTo(User::class);
     }
+
 }

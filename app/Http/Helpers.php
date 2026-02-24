@@ -5,8 +5,10 @@
  * Author Hopekell
  * 2025
  */
-
+ 
+use Carbon\Carbon;
 use App\Models\MealTime;
+use App\Models\Menu;
 
 if(!function_exists('mealTime'))
 {
@@ -80,5 +82,83 @@ if (!function_exists('deleteFile')) {
         }
 
         return false;
+    }
+}
+
+if (!function_exists('planData')) {
+    function planData(): array
+    {
+        $user = request()->user();
+
+        if (!$user) {
+            return [
+                'tarrif' => null,
+                'meal' => ['breakfast' => false, 'lunch' => false, 'dinner' => false],
+                'menu' => collect(),
+                'day' => null,
+                'date' => null,
+            ];
+        }
+
+        // mealPlan() may be a relation or method that returns a model
+        $tarrif = $user->mealPlan();
+        if ($tarrif instanceof \Illuminate\Database\Eloquent\Relations\Relation) {
+            $tarrif = $tarrif->first();
+        }
+
+        $tarrifName = $tarrif->name ?? null;
+
+        // What meals user is allowed to take
+        switch ($tarrifName) {
+            case '2 Square':
+                $meal = ['breakfast' => false, 'lunch' => true, 'dinner' => true];
+                break;
+
+            case '3 Square':
+                $meal = ['breakfast' => true, 'lunch' => true, 'dinner' => true];
+                break;
+
+            default:
+                $meal = ['breakfast' => false, 'lunch' => false, 'dinner' => false];
+                break;
+        }
+
+        // Tomorrow
+        $tomorrow = Carbon::tomorrow();
+        $tomorrowDay = $tomorrow->format('l'); // Monday, Tuesday...
+        $tomorrowDate = $tomorrow->toDateString(); // YYYY-MM-DD
+
+        // Get menu items available tomorrow.
+        // Supports:
+        // - JSON column "days_available" (array) OR
+        // - comma-separated string in days_available
+        $menu = Menu::query()
+            ->get()
+            ->filter(function ($item) use ($tomorrowDay) {
+                $days = data_get($item, 'days_available');
+
+                if (is_string($days)) {
+                    $days = array_map('trim', explode(',', $days));
+                }
+
+                if (!is_array($days)) {
+                    $days = [];
+                }
+
+                // Normalize comparisons
+                $days = array_map(fn ($d) => ucfirst(strtolower(trim($d))), $days);
+                $day  = ucfirst(strtolower($tomorrowDay));
+
+                return in_array($day, $days, true);
+            })
+            ->values();
+
+        return [
+            'tarrif' => $tarrifName,
+            'meal' => $meal,         // breakfast/lunch/dinner allowed
+            'menu' => $menu,         // available for tomorrow
+            'day' => $tomorrowDay,   // e.g. "Friday"
+            'date' => $tomorrowDate, // e.g. "2026-02-20"
+        ];
     }
 }

@@ -50,6 +50,72 @@
             <img id="image-preview" src="https://placehold.co/200x150" alt="preview" class="img-thumbnail" style="max-width:200px; max-height:150px;">
           </div>
         </div>
+        <div class="col-sm-6">
+          <h5 class="mb-3"><b>Days Available</b></h5>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Monday" value="Monday">
+              <label for="Monday">
+                Monday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Tuesday" value="Tuesday">
+              <label for="Tuesday">
+                Tuesday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Wednesday" value="Wednesday">
+              <label for="Wednesday">
+                Wednesday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Thursday" value="Thursday">
+              <label for="Thursday">
+                Thursday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Friday" value="Friday">
+              <label for="Friday">
+                Friday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Saturday" value="Saturday">
+              <label for="Saturday">
+                Saturday
+              </label>
+            </div>
+          </div>
+          <!-- checkbox -->
+          <div class="form-group clearfix">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" name="days_available[]" id="Sunday" value="Sunday">
+              <label for="Sunday">
+                Sunday
+              </label>
+            </div>
+          </div>
+        </div>
 
       </div>
     </div>

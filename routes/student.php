@@ -6,6 +6,7 @@ use App\Http\Controllers\Student\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('dashboard', [StudentController::class, 'dashboard'])->name('dashboard');
+Route::get('meal-times/{mealType}', [StudentController::class, 'getMealTime'])->name('meal-times');
 
 Route::get('orders',[OrderController::class, 'index'])->name('orders');
 Route::post('orders/create', [OrderController::class, 'store'])->name('order.store');
